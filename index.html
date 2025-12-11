@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>SpartanPro | Home Audio, Video & Wi-Fi Solutions</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="description" content="SpartanPro provides professional home audio, video, Wi-Fi, security cameras, and more in the Coachella Valley." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --spartan-red: #e53935;
+      --spartan-dark: #121212;
+      --spartan-gray: #1e1e1e;
+      --spartan-light: #f5f5f5;
+      --accent: #ffb300;
+      --max-width: 1100px;
+      --radius-lg: 18px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #050505;
+      color: #ffffff;
+      line-height: 1.6;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Layout helpers */
+    .container {
+      width: 100%;
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    section {
+      padding: 4.5rem 0;
+    }
+
+    h1, h2, h3 {
+      font-weight: 700;
+      letter-spacing: 0.03em;
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.35rem 0.8rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.12);
+      background: rgba(255,255,255,0.05);
+      margin-bottom: 0.75rem;
+    }
+
+    .tag-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-top: 1.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.45rem;
+      padding: 0.75rem 1.4rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, color 0.12s ease;
+      white-space: nowrap;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--spartan-red), #ff7043);
+      color: #ffffff;
+      box-shadow: 0 10px 30px rgba(229, 57, 53, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 14px 36px rgba(229, 57, 53, 0.55);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: #ffffff;
+      border: 1px solid rgba(255,255,255,0.35);
+    }
+
+    .btn-outline:hover {
+      background: rgba(255,255,255,0.06);
+      transform: translateY(-1px);
+    }
+
+    .btn-small {
+      padding: 0.55rem 1rem;
+      font-size: 0.75rem;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 999;
+      backdrop-filter: blur(14px);
+      background: linear-gradient(90deg, rgba(5,5,5,0.98), rgba(5,5,5,0.96));
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.8rem 0;
+      gap: 1.25rem;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+    }
+
+    .logo-mark {
+      width: 33px;
+      height: 33px;
+      border-radius: 10px;
+      background: radial-gradient(circle at 30% 20%, #ffffff 0, #ffab91 16%, var(--spartan-red) 46%, #7f0000 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 1rem;
+      text-shadow: 0 0 8px rgba(0,0,0,0.8);
+    }
+
+    .logo-text-main {
+      font-weight: 700;
+      font-size: 1.05rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+    }
+
+    .logo-text-sub {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      opacity: 0.75;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      font-size: 0.9rem;
+    }
+
+    nav a {
+      position: relative;
+      opacity: 0.78;
+      transition: opacity 0.12s ease;
+    }
+
+    nav a:hover {
+      opacity: 1;
+    }
+
+    nav a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -4px;
+      width: 0;
+      height: 2px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--spartan-red), #ffb300);
+      transition: width 0.16s ease;
+    }
+
+    nav a:hover::after {
+      width: 100%;
+    }
+
+    .nav-cta {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.8rem;
+    }
+
+    .nav-cta span {
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .nav-phone {
+      font-weight: 700;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      padding: 0.25rem;
+      cursor: pointer;
+    }
+
+    .mobile-bar {
+      width: 21px;
+      height: 2px;
+      border-radius: 999px;
+      background: #ffffff;
+      margin: 4px 0;
+      transition: transform 0.18s ease, opacity 0.18s ease;
+    }
+
+    /* Hero */
+    .hero {
+      padding-top: 3.5rem;
+      padding-bottom: 4.5rem;
+      background:
+        radial-gradient(circle at 0% 0%, rgba(229,57,53,0.14) 0, transparent 55%),
+        radial-gradient(circle at 100% 0%, rgba(255,179,0,0.14) 0, transparent 55%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.6fr) minmax(0, 1.3fr);
+      gap: 2.75rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.2rem, 4vw, 2.9rem);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-highlight {
+      background: linear-gradient(120deg, #ffffff, #ffcc80);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 1rem;
+      color: rgba(255,255,255,0.78);
+      max-width: 35rem;
+      margin-top: 0.5rem;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1.6rem;
+      font-size: 0.76rem;
+      opacity: 0.86;
+    }
+
+    .pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.16);
+      background: rgba(0,0,0,0.55);
+    }
+
+    .hero-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.1rem;
+      margin-top: 1.8rem;
+      font-size: 0.8rem;
+      opacity: 0.82;
+    }
+
+    .hero-meta-item span:first-child {
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.09em;
+      font-size: 0.74rem;
+      display: block;
+      margin-bottom: 0.15rem;
+    }
+
+    /* Hero card */
+    .hero-card {
+      border-radius: var(--radius-lg);
+      border: 1px solid rgba(255,255,255,0.08);
+      background: radial-gradient(circle at 0 0, rgba(255,255,255,0.05), transparent 55%),
+                  linear-gradient(145deg, rgba(15,15,15,0.98), rgba(10,10,10,0.98));
+      padding: 1.4rem 1.4rem 1.2rem;
+      box-shadow: 0 24px 55px rgba(0,0,0,0.8);
+    }
+
+    .hero-card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.9rem;
+    }
+
+    .hero-card-title {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-card-status {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      font-size: 0.75rem;
+      padding: 0.25rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(56, 142, 60, 0.18);
+      color: #c8e6c9;
+    }
+
+    .hero-card-status-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #66bb6a;
+      box-shadow: 0 0 0 4px rgba(102,187,106,0.25);
+    }
+
+    .hero-card-body {
+      display: grid;
+      grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+      gap: 1rem;
+      margin-bottom: 1rem;
+      font-size: 0.8rem;
+    }
+
+    .hero-room {
+      border-radius: 16px;
+      padding: 0.8rem;
+      background: linear-gradient(145deg, #1e1e1e, #121212);
+      border: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .hero-room-label {
+      font-size: 0.72rem;
+      opacity: 0.8;
+      margin-bottom: 0.2rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+    }
+
+    .hero-room-name {
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+
+    .hero-room-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      opacity: 0.9;
+      margin-top: 0.1rem;
+    }
+
+    .hero-mini-stat {
+      border-radius: 14px;
+      padding: 0.7rem 0.8rem;
+      background: linear-gradient(145deg, rgba(229,57,53,0.12), rgba(255,179,0,0.12));
+      border: 1px solid rgba(255,255,255,0.08);
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+      justify-content: center;
+    }
+
+    .hero-mini-stat span:first-child {
+      font-size: 0.68rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.85;
+    }
+
+    .hero-mini-stat span:last-child {
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .hero-card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.75rem;
+      border-top: 1px dashed rgba(255,255,255,0.15);
+      padding-top: 0.6rem;
+      margin-top: 0.4rem;
+    }
+
+    .hero-card-footer span strong {
+      font-weight: 600;
+    }
+
+    .hero-card-footer small {
+      opacity: 0.78;
+    }
+
+    /* Services */
+    .section-header {
+      margin-bottom: 2.2rem;
+      text-align: center;
+    }
+
+    .section-kicker {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      opacity: 0.7;
+      margin-bottom: 0.45rem;
+    }
+
+    .section-title {
+      font-size: 1.8rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.7);
+      max-width: 30rem;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.5rem;
+    }
+
+    .service-card {
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      background: radial-gradient(circle at 0 0, rgba(229,57,53,0.2), transparent 70%);
+      background-color: var(--spartan-gray);
+      border: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 0.55rem;
+      box-shadow: 0 12px 28px rgba(0,0,0,0.65);
+    }
+
+    .service-card.secondary {
+      background: linear-gradient(145deg, #171717, #101010);
+    }
+
+    .service-icon {
+      font-size: 1.5rem;
+    }
+
+    .service-title {
+      font-size: 1rem;
+      font-weight: 600;
+    }
+
+    .service-copy {
+      font-size: 0.87rem;
+      color: rgba(255,255,255,0.74);
+    }
+
+    .service-items {
+      list-style: none;
+      font-size: 0.8rem;
+      margin-top: 0.35rem;
+    }
+
+    .service-items li::before {
+      content: "• ";
+      color: var(--accent);
+    }
+
+    .service-tagline {
+      font-size: 0.8rem;
+      margin-top: 0.5rem;
+      color: rgba(255,255,255,0.85);
+      font-weight: 500;
+    }
+
+    /* Why us */
+    .why-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(0, 1.15fr);
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .why-list {
+      list-style: none;
+      display: grid;
+      gap: 1rem;
+      margin-top: 0.8rem;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 0.75rem;
+    }
+
+    .why-bullet {
+      width: 26px;
+      height: 26px;
+      border-radius: 999px;
+      border: 1px solid rgba(255,255,255,0.35);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.9rem;
+    }
+
+    .why-item h3 {
+      font-size: 0.95rem;
+      margin-bottom: 0.25rem;
+    }
+
+    .why-item p {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.78);
+    }
+
+    .badge-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 0.9rem;
+      margin-top: 1.1rem;
+    }
+
+    .badge-card {
+      border-radius: 14px;
+      padding: 0.8rem 0.9rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(135deg, rgba(255,255,255,0.03), rgba(0,0,0,0.9));
+      font-size: 0.8rem;
+    }
+
+    .badge-card strong {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 0.15rem;
+    }
+
+    .why-panel {
+      border-radius: var(--radius-lg);
+      padding: 1.25rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: radial-gradient(circle at 100% 0, rgba(255,179,0,0.2), transparent 60%),
+                  linear-gradient(145deg, #181818, #101010);
+      font-size: 0.85rem;
+      box-shadow: 0 18px 45px rgba(0,0,0,0.8);
+    }
+
+    .why-panel h3 {
+      font-size: 1rem;
+      margin-bottom: 0.45rem;
+    }
+
+    .why-panel-rows {
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 0.6rem;
+    }
+
+    .why-panel-row {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.8rem;
+      opacity: 0.9;
+    }
+
+    .why-panel-note {
+      margin-top: 0.7rem;
+      font-size: 0.75rem;
+      opacity: 0.8;
+    }
+
+    /* Gallery placeholder */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+    }
+
+    .gallery-card {
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px dashed rgba(255,255,255,0.18);
+      background: linear-gradient(135deg, rgba(255,255,255,0.02), rgba(0,0,0,0.94));
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+      text-align: center;
+    }
+
+    .gallery-card span {
+      font-size: 1.4rem;
+      margin-bottom: 0.3rem;
+    }
+
+    .gallery-note {
+      font-size: 0.78rem;
+      margin-top: 0.75rem;
+      text-align: center;
+      color: rgba(255,255,255,0.7);
+    }
+
+    /* Reviews */
+    .reviews-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.1rem;
+    }
+
+    .review-card {
+      border-radius: 16px;
+      padding: 1rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(145deg, #171717, #101010);
+      font-size: 0.8rem;
+    }
+
+    .review-stars {
+      font-size: 0.8rem;
+      color: #ffd54f;
+      margin-bottom: 0.4rem;
+    }
+
+    .review-name {
+      margin-top: 0.5rem;
+      font-weight: 600;
+      font-size: 0.85rem;
+    }
+
+    .review-meta {
+      font-size: 0.7rem;
+      opacity: 0.7;
+    }
+
+    /* Contact */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1.1fr);
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .contact-card {
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      border: 1px solid rgba(255,255,255,0.08);
+      background: linear-gradient(145deg, #181818, #101010);
+      box-shadow: 0 18px 45px rgba(0,0,0,0.8);
+      font-size: 0.85rem;
+    }
+
+    .contact-card h3 {
+      font-size: 1rem;
+      margin-bottom: 0.5rem;
+    }
+
+    .contact-row {
+      display: flex;
+      gap: 0.8rem;
+      margin-top: 0.5rem;
+      align-items: center;
+    }
+
+    .contact-label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      opacity: 0.75;
+      min-width: 80px;
+    }
+
+    .contact-value {
+      font-size: 0.9rem;
+      font-weight: 500;
+    }
+
+    .contact-note {
+      margin-top: 0.9rem;
+      font-size: 0.78rem;
+      opacity: 0.8;
+    }
+
+    form {
+      display: grid;
+      gap: 0.8rem;
+    }
+
+    label {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      opacity: 0.76;
+      margin-bottom: 0.2rem;
+      display: inline-block;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      padding: 0.6rem 0.75rem;
+      border-radius: 10px;
+      border: 1px solid rgba(255,255,255,0.24);
+      background: rgba(0,0,0,0.7);
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.9rem;
+      outline: none;
+      transition: border 0.12s ease, box-shadow 0.12s ease, background 0.12s ease;
+    }
+
+    input::placeholder,
+    textarea::placeholder {
+      color: rgba(255,255,255,0.4);
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      border-color: var(--spartan-red);
+      box-shadow: 0 0 0 1px rgba(229,57,53,0.4);
+      background: rgba(0,0,0,0.85);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.12);
+      padding: 1.2rem 0 1.5rem;
+      font-size: 0.78rem;
+      background: #050505;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 0.75rem;
+      opacity: 0.78;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 0.9rem;
+    }
+
+    .footer-links a {
+      text-decoration: underline;
+      text-decoration-style: dotted;
+      text-underline-offset: 3px;
+    }
+
+    /* Responsive */
+    @media (max-width: 960px) {
+      nav {
+        display: none;
+      }
+
+      .mobile-menu-btn {
+        display: block;
+      }
+
+      .nav-open nav {
+        position: absolute;
+        inset: 56px 0 auto 0;
+        background: rgba(5,5,5,0.98);
+        border-bottom: 1px solid rgba(255,255,255,0.08);
+        padding: 0.7rem 1.3rem 0.9rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.55rem;
+      }
+
+      .nav-cta {
+        justify-content: space-between;
+        margin-top: 0.4rem;
+      }
+
+      .hero-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero-card {
+        max-width: 430px;
+        margin: 0 auto;
+      }
+
+      .services-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+
+      .why-grid,
+      .contact-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .reviews-grid,
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 640px) {
+      .services-grid,
+      .reviews-grid,
+      .gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      .hero {
+        padding-top: 2.8rem;
+      }
+
+      .hero-meta {
+        flex-direction: column;
+      }
+
+      .contact-row {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="container header-inner">
+      <a href="#top" class="logo">
+        <div class="logo-mark">S</div>
+        <div>
+          <div class="logo-text-main">SpartanPro</div>
+          <div class="logo-text-sub">AV • Wi-Fi • Solutions</div>
+        </div>
+      </a>
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle navigation">
+        <div class="mobile-bar" id="bar1"></div>
+        <div class="mobile-bar" id="bar2"></div>
+        <div class="mobile-bar" id="bar3"></div>
+      </button>
+
+      <nav id="mainNav">
+        <a href="#services">Services</a>
+        <a href="#why">Why Us</a>
+        <a href="#gallery">Projects</a>
+        <a href="#reviews">Reviews</a>
+        <a href="#contact">Contact</a>
+        <div class="nav-cta">
+          <span>Call / Text:</span>
+          <a class="nav-phone" href="tel:+17604250099">(760) 425-0099</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="tag">
+            <span class="tag-dot"></span>
+            <span>Coachella Valley • In-Home Service</span>
+          </div>
+          <h1>
+            Level up your <span class="hero-highlight">audio, video & Wi-Fi</span>
+            without the big-box headache.
+          </h1>
+          <p class="hero-subtitle">
+            SpartanPro designs and installs clean, reliable home setups:
+            wall-mounted TVs, surround sound, whole-home Wi-Fi, and security
+            cameras that actually work when you need them.
+          </p>
+
+          <div class="hero-badges">
+            <span class="pill">Home Audio & TV Mounting</span>
+            <span class="pill">Wi-Fi & Network Upgrades</span>
+            <span class="pill">Security Cameras & Smart Home</span>
+          </div>
+
+          <div class="btn-row">
+            <a class="btn btn-primary" href="tel:+17604250099">
+              📞 Call Now
+            </a>
+            <a class="btn btn-outline" href="#contact">
+              ✉️ Get a Free Estimate
+            </a>
+          </div>
+
+          <div class="hero-meta">
+            <div class="hero-meta-item">
+              <span>Service Area</span>
+              <strong>Coachella Valley & nearby</strong>
+            </div>
+            <div class="hero-meta-item">
+              <span>Schedule</span>
+              <strong>By appointment • Mon–Sat</strong>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Sample project overview">
+          <div class="hero-card-header">
+            <div class="hero-card-title">Sample SpartanPro Install</div>
+            <div class="hero-card-status">
+              <span class="hero-card-status-dot"></span>
+              <span>Up & running</span>
+            </div>
+          </div>
+          <div class="hero-card-body">
+            <div class="hero-room">
+              <div class="hero-room-label">Living Room</div>
+              <div class="hero-room-name">100" TV • Sonos • Hidden Wires</div>
+              <div class="hero-room-row">
+                <span>Clean wall mount</span>
+                <span>✔ Cable-free look</span>
+              </div>
+              <div class="hero-room-row">
+                <span>Universal remote</span>
+                <span>✔ One-button start</span>
+              </div>
+            </div>
+            <div class="hero-mini-stat">
+              <span>Wi-Fi Upgrade</span>
+              <span>Dead zones fixed • Mesh system installed</span>
+            </div>
+          </div>
+          <div class="hero-card-footer">
+            <div>
+              <span><strong>+ Security Cameras</strong></span><br />
+              <small>4K PoE cameras • NVR setup • Remote access</small>
+            </div>
+            <div>
+              <small>Ready for your home? <strong>Let’s plan it.</strong></small>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Services</div>
+          <h2 class="section-title">What SpartanPro can handle for you</h2>
+          <p class="section-subtitle">
+            One local pro to set up your screens, sound, Wi-Fi, and more —
+            without leaving a mess behind.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon">📺</div>
+            <h3 class="service-title">TV Mounting & Home Audio</h3>
+            <p class="service-copy">
+              Clean, safe installs that look like they came with the house —
+              not like a DIY experiment.
+            </p>
+            <ul class="service-items">
+              <li>TV mounting on drywall, brick, or fireplaces</li>
+              <li>Soundbars, subwoofers & surround sound</li>
+              <li>Concealed wiring & power solutions</li>
+              <li>Universal remote & app setup</li>
+            </ul>
+            <p class="service-tagline">Every setup is leveled, labeled, and tested.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">📶</div>
+            <h3 class="service-title">Wi-Fi, Network & Smart Home</h3>
+            <p class="service-copy">
+              Stop fighting your internet. Get strong coverage for streaming,
+              work, and smart devices.
+            </p>
+            <ul class="service-items">
+              <li>Whole-home mesh Wi-Fi design & install</li>
+              <li>Hard-wired access points & switches</li>
+              <li>Modem/router optimization & cleanup</li>
+              <li>Smart TVs, streaming & media setups</li>
+            </ul>
+            <p class="service-tagline">We speak “router” so you don’t have to.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon">🎥</div>
+            <h3 class="service-title">Security Cameras & Monitoring</h3>
+            <p class="service-copy">
+              See what’s happening around your home — live, recorded, and from
+              your phone.
+            </p>
+            <ul class="service-items">
+              <li>PoE & Wi-Fi camera installation</li>
+              <li>NVR/DVR setup & remote viewing</li>
+              <li>Camera placement & coverage planning</li>
+              <li>System cleanups & upgrades</li>
+            </ul>
+            <p class="service-tagline">Keep an eye on home from anywhere.</p>
+          </article>
+
+          <article class="service-card secondary">
+            <div class="service-icon">🧰</div>
+            <h3 class="service-title">Handyman-style Tech Help</h3>
+            <p class="service-copy">
+              The in-between jobs that big companies don’t want to touch.
+            </p>
+            <ul class="service-items">
+              <li>Device hookup & cable management</li>
+              <li>Small mounting & low-voltage work</li>
+              <li>System troubleshooting & cleanup</li>
+            </ul>
+          </article>
+
+          <article class="service-card secondary">
+            <div class="service-icon">🚛</div>
+            <h3 class="service-title">Junk Removal & Hauling</h3>
+            <p class="service-copy">
+              Out with the old TVs, boxes, and extra clutter from your project.
+            </p>
+            <ul class="service-items">
+              <li>Old electronics & TV haul-away</li>
+              <li>Packaging & construction debris</li>
+              <li>Garage and small clean-outs</li>
+            </ul>
+          </article>
+
+          <article class="service-card secondary">
+            <div class="service-icon">📍</div>
+            <h3 class="service-title">Service Area</h3>
+            <p class="service-copy">
+              Serving homes and small businesses across the Coachella Valley.
+            </p>
+            <ul class="service-items">
+              <li>Indio • Coachella • Thermal</li>
+              <li>La Quinta • Palm Desert • RM</li>
+              <li>Nearby communities by request</li>
+            </ul>
+            <p class="service-tagline">Have a special project? Just ask.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why us -->
+    <section id="why">
+      <div class="container">
+        <div class="section-header" style="text-align:left;max-width:640px;">
+          <div class="section-kicker">Why SpartanPro</div>
+          <h2 class="section-title">A local tech that actually picks up the phone</h2>
+          <p class="section-subtitle" style="margin-left:0;">
+            No call centers, no upsell scripts — just one pro focused on getting
+            your setup right the first time.
+          </p>
+        </div>
+
+        <div class="why-grid">
+          <div>
+            <ul class="why-list">
+              <li class="why-item">
+                <div class="why-bullet">1</div>
+                <div>
+                  <h3>Real-world experience</h3>
+                  <p>
+                    Years working in home audio/video, networking, and low-voltage
+                    work — not just “plug it in and hope it works.”
+                  </p>
+                </div>
+              </li>
+              <li class="why-item">
+                <div class="why-bullet">2</div>
+                <div>
+                  <h3>Clean, professional installs</h3>
+                  <p>
+                    Cables hidden when possible, gear labeled, and everything
+                    tested with you before the job is considered done.
+                  </p>
+                </div>
+              </li>
+              <li class="why-item">
+                <div class="why-bullet">3</div>
+                <div>
+                  <h3>Straightforward pricing</h3>
+                  <p>
+                    Clear estimates up front — no surprise line items at the door.
+                  </p>
+                </div>
+              </li>
+            </ul>
+
+            <div class="badge-grid">
+              <div class="badge-card">
+                <strong>Small-business service</strong>
+                One point of contact from quote to finish. You always know who is
+                coming to your home.
+              </div>
+              <div class="badge-card">
+                <strong>Respect for your space</strong>
+                Drop cloths, cleanup, and a walk-through before we leave.
+              </div>
+            </div>
+          </div>
+
+          <aside class="why-panel">
+            <h3>What a typical visit looks like</h3>
+            <p>
+              Every project is different, but here’s how a standard SpartanPro
+              install usually flows:
+            </p>
+            <div class="why-panel-rows">
+              <div class="why-panel-row">
+                <span>1. Walk-through & plan</span>
+                <span>~15–30 min</span>
+              </div>
+              <div class="why-panel-row">
+                <span>2. Install / mounting</span>
+                <span>Varies per room</span>
+              </div>
+              <div class="why-panel-row">
+                <span>3. Cable cleanup & testing</span>
+                <span>Before we leave</span>
+              </div>
+              <div class="why-panel-row">
+                <span>4. Quick training</span>
+                <span>Remotes & apps</span>
+              </div>
+            </div>
+            <p class="why-panel-note">
+              Need an evening or weekend slot? Let us know when you reach out and
+              we’ll do our best to work around your schedule.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery placeholder -->
+    <section id="gallery">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Projects</div>
+          <h2 class="section-title">Before & afters coming soon</h2>
+          <p class="section-subtitle">
+            This is the perfect spot to show your best TV walls, clean racks,
+            camera views, and network enclosures. Swap these cards for photos
+            when you’re ready.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <div class="gallery-card">
+            <span>🧱</span>
+            <strong>TV over fireplace</strong>
+            <p>Mount + hidden cabling + soundbar.</p>
+          </div>
+          <div class="gallery-card">
+            <span>📡</span>
+            <strong>Wi-Fi dead zone fix</strong>
+            <p>Mesh system with outdoor coverage.</p>
+          </div>
+          <div class="gallery-card">
+            <span>🎥</span>
+            <strong>Driveway camera view</strong>
+            <p>Clear coverage of vehicles & gate.</p>
+          </div>
+        </div>
+
+        <p class="gallery-note">
+          When you have project photos, replace these boxes with real images to
+          build trust with new clients.
+        </p>
+      </div>
+    </section>
+
+    <!-- Reviews -->
+    <section id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Reviews</div>
+          <h2 class="section-title">What people say after the install</h2>
+          <p class="section-subtitle">
+            Add real quotes from Nextdoor, Google, or Instagram DMs here to show
+            new customers they’re in good hands.
+          </p>
+        </div>
+
+        <div class="reviews-grid">
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+              “Fast, clean, and super patient explaining how everything works.
+              Our Wi-Fi and living room setup are finally dialed in.”
+            </p>
+            <div class="review-name">— Happy Customer</div>
+            <div class="review-meta">TV + Wi-Fi upgrade</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+              “Showed up on time, mounted 3 TVs, fixed our messy cables, and
+              cleaned up afterward. Highly recommend.”
+            </p>
+            <div class="review-name">— Local Homeowner</div>
+            <div class="review-meta">Multi-room install</div>
+          </article>
+
+          <article class="review-card">
+            <div class="review-stars">★★★★★</div>
+            <p>
+              “We can finally see our cameras clearly on our phones. The whole
+              system makes sense now.”
+            </p>
+            <div class="review-name">— Small Business Owner</div>
+            <div class="review-meta">Camera system cleanup</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Contact</div>
+          <h2 class="section-title">Ready to start a project?</h2>
+          <p class="section-subtitle">
+            Call, text, or send a quick message with what you’re trying to set
+            up. You’ll hear back as soon as possible.
+          </p>
+        </div>
+
+        <div class="contact-grid">
+          <div class="contact-card">
+            <h3>Contact Details</h3>
+            <div class="contact-row">
+              <div class="contact-label">Phone / Text</div>
+              <div class="contact-value">
+                <a href="tel:+17604250099">(760) 425-0099</a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Email</div>
+              <div class="contact-value">
+                <a href="mailto:spartanprosolutions@gmail.com">
+                  spartanprosolutions@gmail.com
+                </a>
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Based In</div>
+              <div class="contact-value">
+                Coachella Valley, CA
+              </div>
+            </div>
+            <div class="contact-row">
+              <div class="contact-label">Hours</div>
+              <div class="contact-value">
+                By appointment • Mon–Sat
+              </div>
+            </div>
+            <p class="contact-note">
+              Tip: you can embed a real form handler later (like Formspree,
+              Netlify Forms, or your website builder). For now, this form can
+              remind you what info to collect.
+            </p>
+          </div>
+
+          <form>
+            <div>
+              <label for="name">Name</label>
+              <input id="name" name="name" type="text" placeholder="Your name" />
+            </div>
+            <div>
+              <label for="contact-method">Phone or Email</label>
+              <input id="contact-method" name="contact" type="text" placeholder="Best number or email" />
+            </div>
+            <div>
+              <label for="service">What do you need?</label>
+              <select id="service" name="service">
+                <option value="">Choose an option</option>
+                <option>TV mounting / home audio</option>
+                <option>Wi-Fi / network upgrade</option>
+                <option>Security cameras / monitoring</option>
+                <option>Tech troubleshooting / cleanup</option>
+                <option>Junk removal / hauling</option>
+                <option>Other project</option>
+              </select>
+            </div>
+            <div>
+              <label for="message">Project details</label>
+              <textarea id="message" name="message" placeholder="Tell me a little about your space, number of TVs, rooms, and any timing you have in mind."></textarea>
+            </div>
+            <button type="button" class="btn btn-primary">
+              ✉️ Copy & send this info to SpartanPro
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container footer-inner">
+      <div>© <span id="year"></span> SpartanPro. All rights reserved.</div>
+      <div class="footer-links">
+        <a href="#top">Back to top</a>
+        <!-- Replace with real links later -->
+        <a href="#">Instagram</a>
+        <a href="#">Nextdoor</a>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Set current year
+    document.getElementById("year").textContent = new Date().getFullYear();
+
+    // Mobile nav toggle
+    const mobileBtn = document.getElementById("mobileMenuBtn");
+    const body = document.body;
+    const bar1 = document.getElementById("bar1");
+    const bar2 = document.getElementById("bar2");
+    const bar3 = document.getElementById("bar3");
+
+    mobileBtn.addEventListener("click", () => {
+      body.classList.toggle("nav-open");
+      const open = body.classList.contains("nav-open");
+      bar1.style.transform = open ? "translateY(6px) rotate(45deg)" : "";
+      bar2.style.opacity = open ? "0" : "1";
+      bar3.style.transform = open ? "translateY(-6px) rotate(-45deg)" : "";
+    });
+
+    // Smooth scroll for internal links
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener("click", function (e) {
+        const targetId = this.getAttribute("href").slice(1);
+        const target = document.getElementById(targetId);
+        if (target) {
+          e.preventDefault();
+          target.scrollIntoView({ behavior: "smooth" });
+          body.classList.remove("nav-open");
+          bar1.style.transform = "";
+          bar2.style.opacity = "1";
+          bar3.style.transform = "";
+        }
+      });
+    });
+  </script>
+</body>
+</html>
